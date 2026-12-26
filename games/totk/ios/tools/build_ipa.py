@@ -295,6 +295,10 @@ def main():
         ios,logs/f'xcodebuild-{a.platform}.log',env)
     app=derived/f'Build/Products/Release-{sdk_name}/TOTK.app'
     if not app.is_dir(): raise RuntimeError(f'Xcode did not produce {app}')
+
+    en_lproj = app / 'en-GB.lproj'
+    en_lproj.mkdir(exist_ok=True)
+
     # Carry the increased-memory-limit entitlement in the executable's ad-hoc signature so re-signing tools keep it;
     # the game's 3.2 GiB pool exceeds the default iOS footprint limit.
     run(['codesign','--force','--sign','-','--entitlements',ios/'Sources/TOTK.entitlements',app/'TOTK'],ios,logs/'ios-entitlements.log',env)
