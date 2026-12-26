@@ -766,6 +766,11 @@ static void apply_settings(void) {
        devicectl (it wins over the setting). Off, stderr goes to /dev/null fully buffered, so nothing reaches the phone's
        storage (a line per write had stalled the game in bursts), and an old log.txt is removed. */
     NSString *log = [docs stringByAppendingPathComponent:@"log.txt"];
+
+    /* Player mods (runtime/romfs.c): <docs>/mods/manifest.tsv */
+    NSString *mods = [docs stringByAppendingPathComponent:@"mods"];
+    setenv("TOTK_ROMFS_MODS", mods.fileSystemRepresentation, 0);
+
     const char *debugEnv = getenv("TOTK_DEBUG_LOG");
     BOOL debugLog = debugEnv ? (*debugEnv && strcmp(debugEnv,"0")) : [NSUserDefaults.standardUserDefaults boolForKey:@"TOTK_DEBUG_LOG"];
     if (debugLog) { if (freopen(log.fileSystemRepresentation,"w",stderr)) setvbuf(stderr,NULL,_IOLBF,0); setenv("TOTK_UW_CATALOG","1",0); }
